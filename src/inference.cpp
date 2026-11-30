@@ -1,5 +1,6 @@
 #include "dreamco/inference.hpp"
 #include <cmath>
+#include <stdexcept>
 namespace dreamco {
 std::vector<float> relu(const std::vector<float>& input) {
   if (!all_finite(input)) throw std::invalid_argument("inference input must be finite");
