@@ -3,7 +3,7 @@
   "contract_status": "specification_only",
   "repository": "DreamCo-Technologies/dreamco-cpp-inference",
   "coordinator": "DreamCo-Technologies/Dreamcobots",
-  "capability_id": "inference.cpu_primitives",
+  "capability_id": "inference.cpp.cpu_primitives",
   "discovery": {
     "mode": "read_only_manifest",
     "code_execution_during_discovery": false
