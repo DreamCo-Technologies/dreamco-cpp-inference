@@ -20,3 +20,8 @@ cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on
 2. Domain owner reviews safety assumptions and API compatibility.
 3. A tagged version is created only after review.
 4. The central Dreamcobots registry is updated to the reviewed commit SHA.
+
+
+## Buddy capability manifest
+
+`.dreamco/capability.json` lists the local CPU primitive entrypoint and supported operation labels. It does not claim model loading, GPU acceleration, external provider access, or central Buddy dispatch; the integration contract remains pending.

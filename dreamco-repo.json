@@ -8,7 +8,7 @@
   "readiness": "review_pending",
   "entrypoint": "src/inference.cpp",
   "capability_ids": [
-    "inference.cpp.cpu_primitives"
+    "dreamco.cpp_inference"
   ],
   "planned_scope": "C++ application development; AI model inference and serving; CUDA integrations; model optimization.",
   "implemented_capabilities": [
