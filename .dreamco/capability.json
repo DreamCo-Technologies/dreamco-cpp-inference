@@ -1,0 +1,54 @@
+{
+  "schema": "dreamco.specialist_capability_manifest.v1",
+  "manifest_version": "1.0.0",
+  "repository": "DreamCo-Technologies/dreamco-cpp-inference",
+  "name": "dreamco-cpp-inference",
+  "capability_id": "dreamco.cpp_inference",
+  "domain": "model_inference",
+  "summary": "Validated CPU inference primitives with finite-value input checks and a ReLU activation operation; no model loader or provider execution is claimed.",
+  "status": "implemented",
+  "implementation_status": "implemented_unverified",
+  "integration": {
+    "orchestrator": "DreamCo-Technologies/Dreamcobots",
+    "orchestrator_component": "Buddy OS / CommandCore",
+    "orchestration_owner": "Dreamcobots",
+    "local_orchestration": false,
+    "routing_contract": "dreamco.specialist_task.v1",
+    "result_contract": "dreamco.specialist_result.v1",
+    "contract_status": "pending",
+    "entrypoints": [
+      "src/inference.cpp"
+    ],
+    "supported_operations": [
+      "finite_value_input_validation",
+      "cpu_relu_inference_primitive"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "dreamco.cpp_inference",
+      "description": "Finite-value input validation; CPU ReLU inference primitive",
+      "status": "implemented",
+      "evidence_refs": [
+        "src/inference.cpp",
+        "tests/test_inference.cpp"
+      ]
+    }
+  ],
+  "security": {
+    "data_classification": "unclassified_until_review",
+    "policy_check_required": true,
+    "secrets": "never_commit_or_return_to_orchestrator",
+    "external_side_effects": "disabled_until_explicit_approval",
+    "paid_execution": "disabled_without_per_request_approval"
+  },
+  "verification": {
+    "runtime_verified": false,
+    "tests": [
+      "tests/test_inference.cpp"
+    ],
+    "benchmarks": [],
+    "last_verified_commit": null
+  },
+  "notes": "Local C++ CPU primitives and unit tests are present in the implementation PR. This is not a complete model inference engine: model loading, tokenizer integration, hardware acceleration, and central Buddy dispatch remain unavailable and must not be claimed."
+}
