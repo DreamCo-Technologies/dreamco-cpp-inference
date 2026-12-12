@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.1",
+  "repository": "DreamCo-Technologies/dreamco-cpp-inference",
+  "capability_domain": "C++ application development; bounded CPU tensor inference primitives; model metadata and BuddyEnvelope validation.",
+  "implementation_language": "cpp",
+  "version": "0.2.0",
+  "status": "implemented_unverified",
+  "readiness": "review_pending",
+  "entrypoints": [
+    "dreamco::relu",
+    "dreamco::softmax",
+    "dreamco::matmul"
+  ],
+  "capability_ids": [
+    "dreamco.cpp_inference",
+    "dreamco.cpp_tensor_primitives"
+  ],
+  "implemented_capabilities": [
+    "Finite-value and bounded tensor validation",
+    "ReLU CPU inference primitive",
+    "Numerically stable softmax",
+    "Bounded matrix multiplication with dimension and overflow checks",
+    "Immutable model-manifest validation",
+    "BuddyEnvelope HMAC signature validation"
+  ],
+  "buddy_integration": {
+    "discovery": "read-only manifest discovery; do not execute repository code during discovery",
+    "credentials": "none required for local tests",
+    "execution_mode": "explicit opt-in; no autonomous hardware, cloud deployment, or production writes",
+    "adapter_available": false
+  },
+  "validation": {
+    "build_system": "CMake",
+    "test_runner": "CTest",
+    "unit_tests": "defined; exact-head CI verification required",
+    "security_posture": "least-privilege GitHub Actions token; no secrets in CI",
+    "promotion_requires": [
+      "passing exact-head CI",
+      "domain owner review",
+      "approved immutable commit SHA",
+      "sandbox execution receipt"
+    ]
+  }
+}
